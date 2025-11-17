@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио учителя - Другов Владимир Александрович</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        body.authenticated {
+            background: var(--bg-color);
+        }
+
+        /* Размеры шрифта для доступности */
+        body.font-small { font-size: 14px; }
+        body.font-medium { font-size: 16px; }
+        body.font-large { font-size: 18px; }
+
+        /* Страница входа */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 40px 12px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: var(--error-color);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border-left: 4px solid var(--error-color);
+        }
+
+        .demo-info {
+            background: #dbeafe;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #1e40af;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Основной сайт */
+        .site-container {
+            display: none;
+        }
+
+        .site-container.active {
+            display: block;
+        }
+
+        /* Шапка */
+        header {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 0;
+        }
+
+        .header-top-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .accessibility-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .font-size-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .font-size-btn:hover, .font-size-btn.active {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .header-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .teacher-info h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .teacher-info p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+
+        /* Навигация */
+        nav {
+            background: var(--primary-color);
+            padding: 0;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-menu li a:hover, .nav-menu li a.active {
+            background: var(--secondary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 15px 20px;
+        }
+
+        /* Основной контент */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        /* Главная страница */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 60px 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .placeholder-image {
+            width: 100%;
+            height: 300px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        /* Карточки */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: #64748b;
+        }
+
+        .card ul li:last-child {
+            border-bottom: none;
+        }
+
+        /* Секции */
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-color);
+            font-size: 28px;
+        }
+
+        .section h3 {
+            color: var(--secondary-color);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        /* Видео секция */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        /* Достижения */
+        .achievement-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .achievement-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--success-color), #34d399);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .achievement-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .achievement-content p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Отзывы */
+        .review-item {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .review-author h4 {
+            color: var(--primary-color);
+            margin-bottom: 3px;
+        }
+
+        .review-author p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 18px;
+        }
+
+        .review-text {
+            color: #64748b;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Новости */
+        .news-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .news-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .news-date {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .news-date .day {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .news-date .month {
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .news-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .news-content p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .news-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .news-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Ссылки */
+        .link-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin: 5px;
+            font-weight: 500;
+        }
+
+        .link-button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .link-button.secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .link-button.secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Футер */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cbd5e1;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-top-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-main {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li a {
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h2 {
+                font-size: 28px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-item, .news-item {
+                flex-direction: column;
+            }
+        }
+
+        /* Скрыть элементы по умолчанию */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-medium">
+
+    <!-- Страница входа -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>Вход в систему</h1>
+                <p>Портфолио учителя иностранных языков</p>
+            </div>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Логин</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" name="password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">Войти</button>
+            </form>
+
+            <div class="demo-info">
+                <strong>Демо-доступ:</strong><br>
+                Логин: <strong>demo</strong><br>
+                Пароль: <strong>demo123</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной сайт -->
+    <div id="siteContainer" class="site-container">
+        <!-- Шапка -->
+        <header>
+            <div class="header-top">
+                <div class="header-top-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span>📧</span>
+                            <span>drugov.vladimir@mail.ru</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>📞</span>
+                            <span>+7 (912) 345-67-89</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>🕐</span>
+                            <span>Пн-Пт: 9:00-18:00</span>
+                        </div>
+                    </div>
+                    <div class="accessibility-controls">
+                        <span>Размер шрифта:</span>
+                        <button class="font-size-btn active" data-size="small">А</button>
+                        <button class="font-size-btn" data-size="medium">А</button>
+                        <button class="font-size-btn" data-size="large">А</button>
+                        <button class="logout-btn" id="logoutBtn">Выход</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-main">
+                <div class="logo-section">
+                    <div class="logo">ДВА</div>
+                    <div class="teacher-info">
+                        <h1>Другов Владимир Александрович</h1>
+                        <p>Учитель иностранных языков | СурГПУ, филологический факультет</p>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Поиск по сайту...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Навигация -->
+        <nav>
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#" data-page="home" class="nav-link active">Главная</a></li>
+                    <li><a href="#" data-page="about" class="nav-link">О репетиторе</a></li>
+                    <li><a href="#" data-page="materials" class="nav-link">Полезные материалы</a></li>
+                    <li><a href="#" data-page="achievements" class="nav-link">Достижения</a></li>
+                    <li><a href="#" data-page="parents" class="nav-link">Для родителей и учеников</a></li>
+                    <li><a href="#" data-page="news" class="nav-link">Актуальная информация</a></li>
+                    <li><a href="#" data-page="colleagues" class="nav-link">Для коллег</a></li>
+                    <li><a href="#" data-page="contacts" class="nav-link">Контакты</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            </div>
+        </nav>
+
+        <!-- Основной контент -->
+        <main>
+            <!-- Главная страница -->
+            <div id="home" class="page-content active">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h2>Добро пожаловать!</h2>
+                            <p>Профессиональное обучение иностранным языкам с использованием современных методик и индивидуального подхода к каждому ученику.</p>
+                            <p><strong>Специализация:</strong> Английский, немецкий языки</p>
+                            <p><strong>Опыт работы:</strong> Более 10 лет</p>
+                        </div>
+                        <div class="hero-image">
+                            <div class="placeholder-image">👨‍🏫</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon">🎯</div>
+                        <h3>Индивидуальный подход</h3>
+                        <p>Программа обучения адаптируется под потребности каждого ученика с учетом возраста, уровня подготовки и целей обучения.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💡</div>
+                        <h3>Современные методики</h3>
+                        <p>Использование коммуникативного подхода, интерактивных технологий и аутентичных материалов для эффективного освоения языка.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📊</div>
+                        <h3>Результативность</h3>
+                        <p>98% учеников успешно сдают экзамены. Постоянный мониторинг прогресса и корректировка программы обучения.</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Видео-презентация</h2>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                    </div>
+                    <p>В этом видео я рассказываю о своем подходе к обучению, методиках работы и делюсь опытом.</p>
+                </div>
+
+                <div class="section">
+                    <h2>Почему выбирают меня</h2>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>Возрастные группы</h3>
+                            <ul>
+                                <li>Младшие школьники (7-10 лет)</li>
+                                <li>Средняя школа (11-15 лет)</li>
+                                <li>Старшеклассники (16-18 лет)</li>
+                                <li>Взрослые студенты</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Форматы обучения</h3>
+                            <ul>
+                                <li>Индивидуальные занятия</li>
+                                <li>Групповые уроки (до 6 человек)</li>
+                                <li>Онлайн-обучение</li>
+                                <li>Интенсивные курсы</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- О репетиторе -->
+            <div id="about" class="page-content">
+                <div class="section">
+                    <h2>О репетиторе</h2>
+                    
+                    <h3>Образование</h3>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎓</div>
+                        <div class="achievement-content">
+                            <h4>Сургутский государственный педагогический университет</h4>
+                            <p>Филологический факультет, специальность "Иностранные языки"<br>
+                            Диплом с отличием, 2010 год</p>
+                        </div>
+                    </div>
+
+                    <h3>Профессиональный опыт</h3>
+                    <p><strong>2021-2025:</strong> Учитель английского и французского языков, МБОУ СОШ №12312, г. Сургут</p>
+                    <p><strong>2021-2025:</strong> Старший преподаватель кафедры иностранных языков, СурГПУ</p>
+                    <p><strong>2021-2025:</strong> Репетитор иностранных языков, собственная практика</p>
+
+                    <h3>Повышение квалификации</h3>
+                    <ul>
+                        <li>2025 - "Современные технологии в преподавании иностранных языков" (120 часов)</li>
+                        <li>2025 - "Подготовка к ЕГЭ по английскому языку" (72 часа)</li>
+                        <li>2025 - "Методика преподавания онлайн" (40 часов)</li>
+                        <li>2025 - Cambridge TKT (Teaching Knowledge Test) Certificate</li>
+                    </ul>
+
+                    <h3>Методики и технологии</h3>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>Коммуникативный подход</h3>
+                            <p>Основной акцент на развитии навыков общения. Уроки проводятся преимущественно на изучаемом языке с использованием реальных жизненных ситуаций.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Метод погружения</h3>
+                            <p>Создание языковой среды через аудио, видео материалы, чтение аутентичных текстов и общение с носителями языка.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Интерактивные технологии</h3>
+                            <p>Использование образовательных платформ, мобильных приложений, онлайн-тестов и интерактивных упражнений.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Игровые методики</h3>
+                            <p>Обучение через игру для младших школьников и подростков: языковые игры, квесты, ролевые игры.</p>
+                        </div>
+                    </div>
+
+                    <h3>Философия обучения</h3>
+                    <p>Я верю, что каждый человек способен освоить иностранный язык при правильном подходе и мотивации. Моя задача – создать комфортную атмосферу, где ошибки воспринимаются как естественная часть процесса обучения, а успехи празднуются и мотивируют двигаться дальше.</p>
+                    <p>Ключевые принципы моей работы: индивидуальность, систематичность, практическая направленность и постоянное развитие.</p>
+                </div>
+            </div>
+
+            <!-- Полезные материалы -->
+            <div id="materials" class="page-content">
+                <div class="section">
+                    <h2>Полезные материалы</h2>
+
+                    <h3>Методические разработки</h3>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>📝 Рабочие программы</h3>
+                            <p>Авторские программы по английскому и немецкому языку для разных уровней подготовки.</p>
+                            <a href="https://drive.google.com/drive/folders/example" target="_blank" class="link-button">Скачать материалы</a>
+                        </div>
+                        <div class="card">
+                            <h3>📚 Учебные пособия</h3>
+                            <p>Разработанные мною учебные пособия и рабочие тетради для эффективного изучения языка.</p>
+                            <a href="https://drive.google.com/drive/folders/example" target="_blank" class="link-button">Посмотреть пособия</a>
+                        </div>
+                        <div class="card">
+                            <h3>🎬 Видеоуроки</h3>
+                            <p>Коллекция обучающих видео по грамматике, лексике и произношению.</p>
+                            <a href="https://www.youtube.com/playlist?list=example" target="_blank" class="link-button">Перейти к урокам</a>
+                        </div>
+                    </div>
+
+                    <h3>Проведенные уроки и мастер-классы</h3>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎥</div>
+                        <div class="achievement-content">
+                            <h4>Открытый урок "Современные технологии в изучении английского"</h4>
+                            <p>Демонстрация использования интерактивных платформ и мобильных приложений. 15 марта 2025 г.</p>
+                            <a href="https://www.youtube.com/watch?v=example1" target="_blank" class="link-button secondary">Посмотреть запись</a>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎓</div>
+                        <div class="achievement-content">
+                            <h4>Мастер-класс "Подготовка к устной части ЕГЭ"</h4>
+                            <p>Практические советы и стратегии успешного выполнения заданий устной части. 10 февраля 2025 г.</p>
+                            <a href="https://www.youtube.com/watch?v=example2" target="_blank" class="link-button secondary">Посмотреть запись</a>
+                        </div>
+                    </div>
+
+                    <h3>Полезные ссылки</h3>
+                    <div class="card">
+                        <h3>Образовательные платформы</h3>
+                        <p><a href="https://www.cambridgeenglish.org" target="_blank" class="news-link">Cambridge English <span>↗</span></a></p>
+                        <p><a href="https://www.britishcouncil.org" target="_blank" class="news-link">British Council <span>↗</span></a></p>
+                        <p><a href="https://www.duolingo.com" target="_blank" class="news-link">Duolingo <span>↗</span></a></p>
+                        <p><a href="https://www.bbc.co.uk/learningenglish" target="_blank" class="news-link">BBC Learning English <span>↗</span></a></p>
+                    </div>
+
+                    <h3>Мой подкаст "English Daily"</h3>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/J---aiyznGQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                    </div>
+                    <p>Еженедельный подкаст о тонкостях английского языка, советы по изучению и интересные факты о языковых культурах.</p>
+                    <a href="https://podcasts.example.com/english-daily" target="_blank" class="link-button">Слушать подкаст</a>
+
+                    <h3>Вебинары и выступления</h3>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">💼</div>
+                        <div class="achievement-content">
+                            <h4>Вебинар "Мотивация в изучении иностранных языков"</h4>
+                            <p>Совместно с психологом обсуждаем, как поддерживать интерес к изучению языка. 5 апреля 2025 г.</p>
+                            <a href="https://www.youtube.com/watch?v=example3" target="_blank" class="link-button secondary">Посмотреть</a>
+                        </div>
+                    </div>
+
+                    <h3>Рекомендуемые учебники</h3>
+                    <ul>
+                        <li><strong>English File (Oxford)</strong> - для студентов среднего уровня</li>
+                        <li><strong>New Cutting Edge (Pearson)</strong> - универсальный курс для взрослых</li>
+                        <li><strong>Solutions (Oxford)</strong> - для школьников</li>
+                        <li><strong>Grammar in Use (Cambridge)</strong> - для работы над грамматикой</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Достижения -->
+            <div id="achievements" class="page-content">
+                <div class="section">
+                    <h2>Мои достижения</h2>
+
+                    <h3>Профессиональные награды</h3>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🏆</div>
+                        <div class="achievement-content">
+                            <h4>Победитель регионального конкурса "Учитель года - 2023"</h4>
+                            <p>Номинация "Лучший учитель иностранных языков", Ханты-Мансийский автономный округ</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">⭐</div>
+                        <div class="achievement-content">
+                            <h4>Благодарность Министерства образования</h4>
+                            <p>За вклад в развитие образования и высокие результаты учеников, 2022 г.</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">📜</div>
+                        <div class="achievement-content">
+                            <h4>Сертификат Cambridge English Teaching</h4>
+                            <p>Международная квалификация преподавателя английского языка, 2020 г.</p>
+                        </div>
+                    </div>
+
+                    <h3>Публикации и научная работа</h3>
+                    <ul>
+                        <li>"Коммуникативный подход в обучении иностранным языкам" - статья в журнале "Педагогика", 2023</li>
+                        <li>"Использование цифровых технологий на уроках английского" - методическое пособие, 2022</li>
+                        <li>"Мотивация учащихся в изучении второго иностранного языка" - доклад на международной конференции, 2021</li>
+                    </ul>
+
+                    <h3>Достижения учеников</h3>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>ЕГЭ 2025</h3>
+                            <p><strong>Средний балл:</strong> 87,4</p>
+                            <p><strong>100 баллов:</strong> 2 ученика</p>
+                            <p><strong>90+ баллов:</strong> 8 учеников</p>
+                        </div>
+                        <div class="card">
+                            <h3>ОГЭ 2024</h3>
+                            <p><strong>Средний балл:</strong> 4,6</p>
+                            <p><strong>Оценка "5":</strong> 85% учеников</p>
+                            <p><strong>Успеваемость:</strong> 100%</p>
+                        </div>
+                        <div class="card">
+                            <h3>Международные экзамены</h3>
+                            <p><strong>IELTS:</strong> 5 учеников сдали на 7.0+</p>
+                            <p><strong>Cambridge FCE:</strong> 12 сертификатов</p>
+                            <p><strong>TOEFL:</strong> 3 ученика набрали 100+</p>
+                        </div>
+                    </div>
+
+                    <h3>Успехи учеников в конкурсах</h3>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🥇</div>
+                        <div class="achievement-content">
+                            <h4>Всероссийская олимпиада школьников</h4>
+                            <p>3 победителя регионального этапа, 1 призер заключительного этапа (2023-2024 уч. год)</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🥈</div>
+                        <div class="achievement-content">
+                            <h4>Международный конкурс "British Bulldog"</h4>
+                            <p>2 победителя в России, 15 дипломов I степени (2023 г.)</p>
+                        </div>
+                    </div>
+
+                    <h3>Отзывы учеников и родителей</h3>
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="review-avatar">АС</div>
+                            <div class="review-author">
+                                <h4>Анна Смирнова</h4>
+                                <p>Родитель ученика 11 класса</p>
+                            </div>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <div class="review-text">
+                            "Владимир Александрович помог моему сыну подготовиться к ЕГЭ и набрать 98 баллов! Профессиональный подход, интересные уроки и отличный результат. Огромная благодарность!"
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="review-avatar">МК</div>
+                            <div class="review-author">
+                                <h4>Мария Ковалева</h4>
+                                <p>Ученица 10 класса</p>
+                            </div>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <div class="review-text">
+                            "Занимаюсь с Владимиром Александровичем второй год. Английский перестал быть скучным предметом! Теперь я свободно общаюсь на английском и планирую сдать международный экзамен."
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="review-avatar">ДП</div>
+                            <div class="review-author">
+                                <h4>Дмитрий Петров</h4>
+                                <p>Взрослый студент</p>
+                            </div>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <div class="review-text">
+                            "Нужен был английский для работы. За 6 месяцев занятий вышел на уровень, достаточный для деловой переписки и общения с иностранными партнерами. Рекомендую!"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Для родителей и учеников -->
+            <div id="parents" class="page-content">
+                <div class="section">
+                    <h2>Для родителей и учеников</h2>
+
+                    <h3>Родителям</h3>
+                    <div class="card">
+                        <h3>Как проходят занятия</h3>
+                        <p>Каждое занятие длится 60 или 90 минут (в зависимости от возраста и программы). Структура урока включает:</p>
+                        <ul>
+                            <li>Проверка домашнего задания (10-15 минут)</li>
+                            <li>Изучение нового материала (20-30 минут)</li>
+                            <li>Практические упражнения (20-30 минут)</li>
+                            <li>Подведение итогов и домашнее задание (5-10 минут)</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Система оценки прогресса</h3>
+                        <p>Я использую комплексную систему оценки, которая включает:</p>
+                        <ul>
+                            <li>Регулярные тесты после каждой темы</li>
+                            <li>Ежемесячные отчеты для родителей</li>
+                            <li>Промежуточные срезы знаний</li>
+                            <li>Электронный дневник с оценками и комментариями</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Рекомендации родителям</h3>
+                        <ul>
+                            <li>Создайте дома спокойное место для выполнения домашних заданий</li>
+                            <li>Поощряйте использование английского языка в повседневной жизни</li>
+                            <li>Смотрите вместе фильмы и сериалы на английском с субтитрами</li>
+                            <li>Интересуйтесь успехами ребенка, но не давите на него</li>
+                            <li>Поддерживайте связь со мной для обсуждения прогресса</li>
+                        </ul>
+                    </div>
+
+                    <h3>Ученикам</h3>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>📱 Полезные приложения</h3>
+                            <ul>
+                                <li>Duolingo - ежедневная практика</li>
+                                <li>Quizlet - запоминание слов</li>
+                                <li>BBC Learning English - аудирование</li>
+                                <li>Grammarly - проверка письма</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>📺 Рекомендую посмотреть</h3>
+                            <ul>
+                                <li>Друзья (Friends) - для начинающих</li>
+                                <li>Офис (The Office) - средний уровень</li>
+                                <li>Шерлок (Sherlock) - продвинутый</li>
+                                <li>TED Talks - для расширения словарного запаса</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>📚 Книги для чтения</h3>
+                            <ul>
+                                <li>A1-A2: адаптированные Graded Readers</li>
+                                <li>B1-B2: "Harry Potter", "The Hobbit"</li>
+                                <li>C1-C2: современная литература</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Советы по изучению языка</h3>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">💡</div>
+                        <div class="achievement-content">
+                            <h4>Занимайтесь регулярно</h4>
+                            <p>Лучше 15-20 минут каждый день, чем 2 часа раз в неделю. Постоянство - ключ к успеху!</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-content">
+                            <h4>Не бойтесь ошибок</h4>
+                            <p>Ошибки - это нормальная часть процесса обучения. Главное - учиться на них и двигаться дальше.</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🌍</div>
+                        <div class="achievement-content">
+                            <h4>Погружайтесь в языковую среду</h4>
+                            <p>Смотрите фильмы, слушайте музыку, читайте новости на английском. Окружите себя языком!</p>
+                        </div>
+                    </div>
+
+                    <h3>Подготовка к экзаменам</h3>
+                    <div class="card">
+                        <h3>Материалы для подготовки</h3>
+                        <p><a href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory" target="_blank" class="link-button">Демоверсии ЕГЭ 2025</a></p>
+                        <p><a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory" target="_blank" class="link-button">Демоверсии ОГЭ 2025</a></p>
+                        <p><a href="https://www.ielts.org/for-test-takers/sample-test-questions" target="_blank" class="link-button">Типовые задания IELTS</a></p>
+                        <p><a href="https://www.cambridgeenglish.org/exams-and-tests/advanced/preparation/" target="_blank" class="link-button">Cambridge Exam Preparation</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Актуальная информация -->
+            <div id="news" class="page-content">
+                <div class="section">
+                    <h2>Актуальная информация</h2>
+
+                    <h3>Последние новости</h3>
+                    <div class="news-item">
+                        <div class="news-date">
+                            <div class="day">15</div>
+                            <div class="month">ноя</div>
+                        </div>
+                        <div class="news-content">
+                            <h4>Изменения в ЕГЭ-2025 по английскому языку</h4>
+                            <p>ФИПИ объявил о незначительных изменениях в структуре экзамена. Подробности на официальном сайте.</p>
+                            <a href="https://fipi.ru" target="_blank" class="news-link">Читать подробнее ↗</a>
+                        </div>
+                    </div>
+                    <div class="news-item">
+                        <div class="news-date">
+                            <div class="day">10</div>
+                            <div class="month">ноя</div>
+                        </div>
+                        <div class="news-content">
+                            <h4>Открыта регистрация на Cambridge экзамены весна 2025</h4>
+                            <p>Начался прием заявок на сдачу международных экзаменов FCE, CAE, CPE. Сроки: до 15 декабря 2025.</p>
+                            <a href="https://www.cambridgeenglish.org" target="_blank" class="news-link">Зарегистрироваться ↗</a>
+                        </div>
+                    </div>
+                    <div class="news-item">
+                        <div class="news-date">
+                            <div class="day">05</div>
+                            <div class="month">ноя</div>
+                        </div>
+                        <div class="news-content">
+                            <h4>Региональный этап Всероссийской олимпиады школьников</h4>
+                            <p>Объявлены даты проведения регионального этапа. Английский язык - 15-16 января 2025 года.</p>
+                            <a href="https://vserosolimp.edsoo.ru/" target="_blank" class="news-link">Подробности ↗</a>
+                        </div>
+                    </div>
+
+                    <h3>Образовательные события в ХМАО</h3>
+                    <div class="card">
+                        <h3>Ближайшие мероприятия</h3>
+                        <ul>
+                            <li><strong>20 ноября</strong> - Вебинар "Подготовка к устной части ЕГЭ"</li>
+                            <li><strong>25 ноября</strong> - Пробный ЕГЭ по английскому языку</li>
+                            <li><strong>1 декабря</strong> - Конкурс "British Bulldog"</li>
+                            <li><strong>15 декабря</strong> - День открытых дверей для новых учеников</li>
+                        </ul>
+                    </div>
+
+                    <h3>Актуальные конкурсы и олимпиады</h3>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🏅</div>
+                        <div class="achievement-content">
+                            <h4>Всероссийская олимпиада школьников 2025-2026</h4>
+                            <p>Школьный этап завершен. Муниципальный этап: ноябрь-декабрь 2025. Региональный этап: январь-февраль 2025.</p>
+                            <a href="https://vserosolimp.edsoo.ru/" target="_blank" class="link-button secondary">Узнать больше</a>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎖️</div>
+                        <div class="achievement-content">
+                            <h4>Международный конкурс "British Bulldog"</h4>
+                            <p>Дата проведения: 1 декабря 2025 года. Регистрация открыта до 20 ноября.</p>
+                            <a href="https://www.runodog.ru/" target="_blank" class="link-button secondary">Зарегистрироваться</a>
+                        </div>
+                    </div>
+
+                    <h3>Расписание занятий</h3>
+                    <div class="card">
+                        <h3>Текущее расписание</h3>
+                        <p><strong>Понедельник:</strong> 15:00-20:00 (индивидуальные занятия)</p>
+                        <p><strong>Вторник:</strong> 16:00-19:00 (групповые занятия)</p>
+                        <p><strong>Среда:</strong> 15:00-20:00 (индивидуальные занятия)</p>
+                        <p><strong>Четверг:</strong> 16:00-19:00 (подготовка к ЕГЭ)</p>
+                        <p><strong>Пятница:</strong> 15:00-18:00 (индивидуальные занятия)</p>
+                        <p><strong>Суббота:</strong> 10:00-14:00 (интенсивные курсы)</p>
+                        <p><strong>Воскресенье:</strong> Выходной</p>
+                    </div>
+
+                    <h3>Полезные ресурсы</h3>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>Официальные сайты</h3>
+                            <p><a href="https://fipi.ru" target="_blank" class="news-link">ФИПИ - Федеральный институт педагогических измерений ↗</a></p>
+                            <p><a href="https://edu.gov.ru" target="_blank" class="news-link">Министерство просвещения РФ ↗</a></p>
+                            <p><a href="https://depobr-hmao.ru" target="_blank" class="news-link">Департамент образования ХМАО ↗</a></p>
+                        </div>
+                        <div class="card">
+                            <h3>Образовательные новости</h3>
+                            <p><a href="https://ug.ru" target="_blank" class="news-link">Учительская газета ↗</a></p>
+                            <p><a href="https://eduface.ru" target="_blank" class="news-link">Образование в России ↗</a></p>
+                            <p><a href="https://mel.fm" target="_blank" class="news-link">Мел - медиа об образовании ↗</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Для коллег -->
+            <div id="colleagues" class="page-content">
+                <div class="section">
+                    <h2>Для коллег</h2>
+
+                    <h3>Методические материалы</h3>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>📄 Рабочие программы</h3>
+                            <p>Авторские рабочие программы по английскому и немецкому языкам для 5-11 классов, соответствующие ФГОС.</p>
+                            <a href="https://drive.google.com/drive/folders/example-programs" target="_blank" class="link-button">Скачать программы</a>
+                        </div>
+                        <div class="card">
+                            <h3>📊 Контрольно-измерительные материалы</h3>
+                            <p>Тесты, контрольные работы, критерии оценивания по всем разделам языка.</p>
+                            <a href="https://drive.google.com/drive/folders/example-tests" target="_blank" class="link-button">Скачать КИМы</a>
+                        </div>
+                        <div class="card">
+                            <h3>🎨 Презентации и наглядные материалы</h3>
+                            <p>Коллекция презентаций PowerPoint, плакаты, карточки для занятий.</p>
+                            <a href="https://drive.google.com/drive/folders/example-presentations" target="_blank" class="link-button">Скачать материалы</a>
+                        </div>
+                    </div>
+
+                    <h3>Обмен опытом</h3>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">👥</div>
+                        <div class="achievement-content">
+                            <h4>Профессиональное сообщество</h4>
+                            <p>Приглашаю коллег к обмену опытом и обсуждению методических вопросов. Готов провести консультации и мастер-классы.</p>
+                            <p><strong>Темы для обсуждения:</strong></p>
+                            <ul>
+                                <li>Подготовка к ЕГЭ и ОГЭ</li>
+                                <li>Использование цифровых технологий</li>
+                                <li>Мотивация учащихся</li>
+                                <li>Работа с одаренными детьми</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Мои публикации для педагогов</h3>
+                    <div class="card">
+                        <h3>Статьи в педагогических изданиях</h3>
+                        <ul>
+                            <li>"Формирование коммуникативной компетенции на уроках английского языка" - Иностранные языки в школе, №5, 2023</li>
+                            <li>"Цифровые образовательные ресурсы: опыт применения" - Педагогика, №3, 2023</li>
+                            <li>"Проектная деятельность как средство развития творческих способностей" - Методист, №7, 2022</li>
+                            <li>"Интеграция культурологического компонента в обучение иностранным языкам" - Образование и наука, №2, 2022</li>
+                        </ul>
+                    </div>
+
+                    <h3>Участие в профессиональных мероприятиях</h3>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎤</div>
+                        <div class="achievement-content">
+                            <h4>Межрегиональная конференция "Современное языковое образование"</h4>
+                            <p>Доклад "Адаптивные технологии в обучении иностранным языкам", г. Екатеринбург, октябрь 2025</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">💼</div>
+                        <div class="achievement-content">
+                            <h4>Семинар для учителей ХМАО</h4>
+                            <p>Мастер-класс "Эффективные стратегии подготовки к устной части ЕГЭ", г. Сургут, сентябрь 2025</p>
+                        </div>
+                    </div>
+
+                    <h3>Нормативная база</h3>
+                    <div class="card">
+                        <h3>Федеральные документы</h3>
+                        <p><a href="https://fgos.ru/" target="_blank" class="news-link">ФГОС основного общего образования ↗</a></p>
+                        <p><a href="https://fgos.ru/" target="_blank" class="news-link">ФГОС среднего общего образования ↗</a></p>
+                        <p><a href="https://edsoo.ru/primernye-rabochie-programmy/" target="_blank" class="news-link">Примерные программы по иностранным языкам ↗</a></p>
+                        <p><a href="https://fipi.ru/ege" target="_blank" class="news-link">Кодификатор и спецификация ЕГЭ ↗</a></p>
+                        <p><a href="https://fipi.ru/oge" target="_blank" class="news-link">Кодификатор и спецификация ОГЭ ↗</a></p>
+                    </div>
+
+                    <h3>Сотрудничество</h3>
+                    <p>Открыт для профессионального сотрудничества:</p>
+                    <ul>
+                        <li>Совместные образовательные проекты</li>
+                        <li>Разработка учебных материалов</li>
+                        <li>Проведение мастер-классов и семинаров</li>
+                        <li>Консультации по методическим вопросам</li>
+                        <li>Участие в экспертных комиссиях</li>
+                    </ul>
+                    <p>Для обсуждения возможностей сотрудничества свяжитесь со мной через <a href="#contacts" onclick="setPage('contacts'); return false;" class="news-link">контактную форму</a>.</p>
+                </div>
+            </div>
+
+            <!-- Контакты -->
+            <div id="contacts" class="page-content">
+                <div class="section">
+                    <h2>Контакты</h2>
+
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-icon">📧</div>
+                            <h3>Электронная почта</h3>
+                            <p><strong>drugov.vladimir@mail.ru</strong></p>
+                            <p>Отвечаю на письма в течение 24 часов в рабочие дни.</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">📱</div>
+                            <h3>Телефон</h3>
+                            <p><strong>+7 (912) 345-67-89</strong></p>
+                            <p>WhatsApp, Telegram, звонки</p>
+                            <p>Время для звонков: Пн-Пт 9:00-18:00</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon">📍</div>
+                            <h3>Адрес</h3>
+                            <p><strong>г. Сургут, ХМАО-Югра</strong></p>
+                            <p>Занятия проводятся онлайн или на дому у преподавателя</p>
+                        </div>
+                    </div>
+
+                    <h3>Форма обратной связи</h3>
+                    <div class="card">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Ваше имя *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Сообщение *</label>
+                                <textarea id="message" name="message" rows="5" required style="width: 100%; padding: 12px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 16px; font-family: inherit; resize: vertical;"></textarea>
+                            </div>
+                            <button type="submit" class="login-btn">Отправить сообщение</button>
+                        </form>
+                        <p style="margin-top: 20px; color: #64748b; font-size: 14px;">
+                            * Поля, обязательные для заполнения<br>
+                            Ваши данные защищены и не передаются третьим лицам согласно <a href="#privacy" onclick="setPage('privacy'); return false;" class="news-link">политике конфиденциальности</a>
+                        </p>
+                    </div>
+
+                    <h3>Социальные сети</h3>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>VK</h3>
+                            <p>Образовательные посты, новости, полезные материалы</p>
+                            <a href="https://vk.com/drugov_english" target="_blank" class="link-button secondary">Подписаться ↗</a>
+                        </div>
+                        <div class="card">
+                            <h3>Telegram</h3>
+                            <p>Канал с ежедневными советами по изучению английского</p>
+                            <a href="https://t.me/drugov_english" target="_blank" class="link-button secondary">Подписаться ↗</a>
+                        </div>
+                        <div class="card">
+                            <h3>YouTube</h3>
+                            <p>Видеоуроки, разборы заданий, вебинары</p>
+                            <a href="https://youtube.com/@drugovenglish" target="_blank" class="link-button secondary">Подписаться ↗</a>
+                        </div>
+                    </div>
+
+                    <h3>Время работы</h3>
+                    <div class="card">
+                        <p><strong>Консультации и занятия:</strong></p>
+                        <p>Понедельник - Пятница: 15:00 - 20:00</p>
+                        <p>Суббота: 10:00 - 14:00</p>
+                        <p>Воскресенье: Выходной</p>
+                        <br>
+                        <p><strong>Обратная связь (email, мессенджеры):</strong></p>
+                        <p>Понедельник - Пятница: 9:00 - 18:00</p>
+                        <p>Ответ в течение 24 часов</p>
+                    </div>
+
+                    <h3>Как добраться</h3>
+                    <div class="card">
+                        <p>Занятия проводятся в формате:</p>
+                        <ul>
+                            <li><strong>Онлайн</strong> - через Zoom, Skype или Google Meet</li>
+                            <li><strong>Офлайн</strong> - на дому у преподавателя (центр города, удобная транспортная доступность)</li>
+                        </ul>
+                        <p>Конкретный адрес сообщается после записи на занятие.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Политика конфиденциальности -->
+            <div id="privacy" class="page-content">
+                <div class="section">
+                    <h2>Политика конфиденциальности</h2>
+
+                    <h3>1. Общие положения</h3>
+                    <p>Настоящая Политика конфиденциальности определяет порядок обработки и защиты персональных данных пользователей сайта-портфолио Другова Владимира Александровича.</p>
+
+                    <h3>2. Собираемая информация</h3>
+                    <p>Мы можем собирать следующую информацию:</p>
+                    <ul>
+                        <li>Имя и фамилия</li>
+                        <li>Контактная информация (email, номер телефона)</li>
+                        <li>Информация об использовании сайта</li>
+                        <li>Данные об успеваемости учеников (только с согласия родителей)</li>
+                    </ul>
+
+                    <h3>3. Использование информации</h3>
+                    <p>Собранная информация используется для:</p>
+                    <ul>
+                        <li>Организации образовательного процесса</li>
+                        <li>Связи с учениками и родителями</li>
+                        <li>Предоставления консультаций</li>
+                        <li>Улучшения качества услуг</li>
+                        <li>Информирования о новостях и мероприятиях</li>
+                    </ul>
+
+                    <h3>4. Защита информации</h3>
+                    <p>Мы принимаем все необходимые меры для защиты ваших персональных данных:</p>
+                    <ul>
+                        <li>Использование защищенного соединения (HTTPS)</li>
+                        <li>Ограниченный доступ к персональным данным</li>
+                        <li>Регулярное обновление систем безопасности</li>
+                        <li>Шифрование конфиденциальной информации</li>
+                    </ul>
+
+                    <h3>5. Передача данных третьим лицам</h3>
+                    <p>Ваши персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ.</p>
+
+                    <h3>6. Файлы cookie</h3>
+                    <p>Сайт использует cookies для улучшения работы и анализа посещаемости. Вы можете отключить cookies в настройках браузера.</p>
+
+                    <h3>7. Права пользователей</h3>
+                    <p>Вы имеете право:</p>
+                    <ul>
+                        <li>Получать информацию о обработке ваших данных</li>
+                        <li>Требовать исправления неточных данных</li>
+                        <li>Требовать удаления ваших данных</li>
+                        <li>Отозвать согласие на обработку данных</li>
+                    </ul>
+
+                    <h3>8. Изменения в политике</h3>
+                    <p>Мы оставляем за собой право вносить изменения в данную Политику конфиденциальности. Актуальная версия всегда доступна на сайте.</p>
+
+                    <h3>9. Контакты</h3>
+                    <p>По вопросам обработки персональных данных обращайтесь:</p>
+                    <p>Email: drugov.vladimir@mail.ru<br>
+                    Телефон: +7 (912) 345-67-89</p>
+
+                    <p><em>Последнее обновление: 17 ноября 2025 г.</em></p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О преподавателе</h3>
+                    <p>Другов Владимир Александрович - профессиональный учитель иностранных языков с 10-летним опытом работы.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <a href="#" data-page="home">Главная</a>
+                    <a href="#" data-page="about">О репетиторе</a>
+                    <a href="#" data-page="materials">Полезные материалы</a>
+                    <a href="#" data-page="achievements">Достижения</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📧 drugov.vladimir@mail.ru</p>
+                    <p>📱 +7 (912) 345-67-89</p>
+                    <p>📍 г. Сургут, ХМАО-Югра</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Режим работы</h3>
+                    <p>Пн-Пт: 15:00-20:00</p>
+                    <p>Сб: 10:00-14:00</p>
+                    <p>Вс: Выходной</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Другов Владимир Александрович. Все права защищены.</p>
+                <p><a href="#" data-page="privacy" style="color: #94a3b8;">Политика конфиденциальности</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Авторизация
+        const loginForm = document.getElementById('loginForm');
+        const loginPage = document.getElementById('loginPage');
+        const siteContainer = document.getElementById('siteContainer');
+        const errorMessage = document.getElementById('errorMessage');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === 'demo' && password === 'demo123') {
+                loginPage.style.display = 'none';
+                siteContainer.classList.add('active');
+                document.body.classList.add('authenticated');
+            } else {
+                errorMessage.textContent = 'Неверный логин или пароль';
+                errorMessage.classList.remove('hidden');
+            }
+        });
+
+        // Показать/скрыть пароль
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.textContent = type === 'password' ? '👁️' : '👁️‍🗨️';
+        });
+
+        // Выход
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if (confirm('Вы уверены, что хотите выйти?')) {
+                location.reload();
+            }
+        });
+
+        // Навигация
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page-content');
+
+        function setPage(pageName) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            pages.forEach(p => p.classList.remove('active'));
+
+            const targetNavLink = document.querySelector(`.nav-link[data-page="${pageName}"]`);
+            if (targetNavLink) {
+                targetNavLink.classList.add('active');
+            }
+            document.getElementById(pageName).classList.add('active');
+
+            document.getElementById('navMenu').classList.remove('active');
+            window.scrollTo(0, 0);
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPage = link.getAttribute('data-page');
+                setPage(targetPage);
+            });
+        });
+
+        // Навигация из футера
+        document.querySelectorAll('footer a[data-page]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPage = link.getAttribute('data-page');
+                setPage(targetPage);
+            });
+        });
+
+        // Мобильное меню
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        // Размер шрифта
+        const fontSizeBtns = document.querySelectorAll('.font-size-btn');
+        fontSizeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const size = btn.getAttribute('data-size');
+                
+                fontSizeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                document.body.classList.remove('font-small', 'font-medium', 'font-large');
+                document.body.classList.add(`font-${size}`);
+            });
+        });
+
+        // Поиск (простая реализация)
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            if (query.length > 2) {
+                // Здесь можно реализовать более сложную логику поиска
+                console.log('Поиск:', query);
+            }
+        });
+
+        // Форма обратной связи
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Спасибо за ваше сообщение! Я свяжусь с вами в ближайшее время.');
+            e.target.reset();
+        });
+
+        // Установить средний размер шрифта по умолчанию
+        document.querySelector('.font-size-btn[data-size="small"]').click();
+    </script>
+</body>
